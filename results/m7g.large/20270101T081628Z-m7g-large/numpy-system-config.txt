@@ -1,0 +1,77 @@
+Build Dependencies:
+  blas:
+    detection method: system
+    found: true
+    include directory: unknown
+    lib directory: unknown
+    name: blas
+    openblas configuration: unknown
+    pc file directory: unknown
+    version: unknown
+  lapack:
+    detection method: internal
+    found: true
+    include directory: unknown
+    lib directory: unknown
+    name: dep281473403552352
+    openblas configuration: unknown
+    pc file directory: unknown
+    version: 1.26.4
+Compilers:
+  c:
+    args: -g, -O2, -fno-omit-frame-pointer, -mno-omit-leaf-frame-pointer, -ffile-prefix-map=/build/numpy-dNTtzb/numpy-1.26.4+ds=.,
+      -flto=auto, -ffat-lto-objects, -fstack-protector-strong, -fstack-clash-protection,
+      -Wformat, -Werror=format-security, -mbranch-protection=standard, -fdebug-prefix-map=/build/numpy-dNTtzb/numpy-1.26.4+ds=/usr/src/numpy-1:1.26.4+ds-6ubuntu1,
+      -Wdate-time, -D_FORTIFY_SOURCE=3
+    commands: cc
+    linker: ld.bfd
+    linker args: -Wl,-Bsymbolic-functions, -flto=auto, -ffat-lto-objects, -Wl,-z,relro,
+      -g, -O2, -fno-omit-frame-pointer, -mno-omit-leaf-frame-pointer, -ffile-prefix-map=/build/numpy-dNTtzb/numpy-1.26.4+ds=.,
+      -flto=auto, -ffat-lto-objects, -fstack-protector-strong, -fstack-clash-protection,
+      -Wformat, -Werror=format-security, -mbranch-protection=standard, -fdebug-prefix-map=/build/numpy-dNTtzb/numpy-1.26.4+ds=/usr/src/numpy-1:1.26.4+ds-6ubuntu1,
+      -Wdate-time, -D_FORTIFY_SOURCE=3
+    name: gcc
+    version: 13.2.0
+  c++:
+    args: -g, -O2, -fno-omit-frame-pointer, -mno-omit-leaf-frame-pointer, -ffile-prefix-map=/build/numpy-dNTtzb/numpy-1.26.4+ds=.,
+      -flto=auto, -ffat-lto-objects, -fstack-protector-strong, -fstack-clash-protection,
+      -Wformat, -Werror=format-security, -mbranch-protection=standard, -fdebug-prefix-map=/build/numpy-dNTtzb/numpy-1.26.4+ds=/usr/src/numpy-1:1.26.4+ds-6ubuntu1,
+      -Wdate-time, -D_FORTIFY_SOURCE=3
+    commands: c++
+    linker: ld.bfd
+    linker args: -Wl,-Bsymbolic-functions, -flto=auto, -ffat-lto-objects, -Wl,-z,relro,
+      -g, -O2, -fno-omit-frame-pointer, -mno-omit-leaf-frame-pointer, -ffile-prefix-map=/build/numpy-dNTtzb/numpy-1.26.4+ds=.,
+      -flto=auto, -ffat-lto-objects, -fstack-protector-strong, -fstack-clash-protection,
+      -Wformat, -Werror=format-security, -mbranch-protection=standard, -fdebug-prefix-map=/build/numpy-dNTtzb/numpy-1.26.4+ds=/usr/src/numpy-1:1.26.4+ds-6ubuntu1,
+      -Wdate-time, -D_FORTIFY_SOURCE=3
+    name: gcc
+    version: 13.2.0
+  cython:
+    commands: cython
+    linker: cython
+    name: cython
+    version: 3.0.8
+Machine Information:
+  build:
+    cpu: aarch64
+    endian: little
+    family: aarch64
+    system: linux
+  host:
+    cpu: aarch64
+    endian: little
+    family: aarch64
+    system: linux
+Python Information:
+  path: /usr/bin/python3.12
+  version: '3.12'
+SIMD Extensions:
+  baseline:
+  - NEON
+  - NEON_FP16
+  - NEON_VFPV4
+  - ASIMD
+  found:
+  - ASIMDHP
+  - ASIMDFHM
+
