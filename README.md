@@ -10,6 +10,8 @@
 
 结果按机型分开存：`results/<机型>/<运行编号>/`，里面有 `report.md`（报告）、`raw/`（每项每遍的原始输出）、`env.txt`（环境指纹）、`run.log`（本机执行日志）、`timing.json`（开机和删除时间）。所有运行的对照表在 `results/SUMMARY.md`。
 
+分析文档：[矩阵乘法 Graviton 与 Intel 差距分析](docs/gemm-fp32-gap.md)（为什么 m7i 领先很多、为什么 m8g 比 m7g 低、哪些是推测、怎么验证）。
+
 ## 一次运行做什么
 
 | 步骤 | 做法 |
