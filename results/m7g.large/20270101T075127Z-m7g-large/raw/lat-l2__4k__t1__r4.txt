@@ -1,0 +1,4 @@
+# cmd: /opt/gb/latency 524288 0
+# start: 2027-01-01T08:08:09Z
+RESULT bytes=524288 pages=4k loads=200000000 ns=5.441 anon_huge_kb=0 end=0xec4a8f07c480
+# exit: 0

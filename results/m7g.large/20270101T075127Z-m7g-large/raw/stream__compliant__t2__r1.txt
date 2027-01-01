@@ -1,0 +1,36 @@
+# cmd: env OMP_NUM_THREADS=2 OMP_PROC_BIND=spread /opt/gb/stream_compliant
+# start: 2027-01-01T08:08:02Z
+-------------------------------------------------------------
+STREAM version $Revision: 5.10 $
+-------------------------------------------------------------
+This system uses 8 bytes per array element.
+-------------------------------------------------------------
+Array size = 17000000 (elements), Offset = 0 (elements)
+Memory per array = 129.7 MiB (= 0.1 GiB).
+Total memory required = 389.1 MiB (= 0.4 GiB).
+Each kernel will be executed 10 times.
+ The *best* time for each kernel (excluding the first iteration)
+ will be used to compute the reported bandwidth.
+-------------------------------------------------------------
+Number of Threads requested = 2
+Number of Threads counted = 2
+-------------------------------------------------------------
+Your clock granularity/precision appears to be 1 microseconds.
+Each test below will take on the order of 3204 microseconds.
+   (= 3204 clock ticks)
+Increase the size of the arrays if this shows that
+you are not getting at least 20 clock ticks per test.
+-------------------------------------------------------------
+WARNING -- The above is only a rough guideline.
+For best results, please be sure you know the
+precision of your system timer.
+-------------------------------------------------------------
+Function    Best Rate MB/s  Avg time     Min time     Max time
+Copy:           81928.2     0.003401     0.003320     0.003535
+Scale:          80026.0     0.003483     0.003399     0.003729
+Add:            77272.5     0.005381     0.005280     0.005689
+Triad:          76935.5     0.005395     0.005303     0.005470
+-------------------------------------------------------------
+Solution Validates: avg error less than 1.000000e-13 on all three arrays
+-------------------------------------------------------------
+# exit: 0

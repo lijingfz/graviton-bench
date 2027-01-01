@@ -1,0 +1,16 @@
+{
+  "_note": "Numbers only, copied from a reference screenshot of an m7g.large run (AWS China, Ningxia region). Median of 5 runs each. No image and no identifying information is stored.",
+  "instance_type": "m7g.large",
+  "region_label": "AWS 中国区（宁夏）",
+  "sysbench": {"t1": 3020, "tall": 6032, "speedup": 1.997},
+  "gemm-fp32": {"t1": 54.00, "tall": 101.51, "speedup": 1.88},
+  "gemm-fp64": {"t1": 26.56, "tall": 49.57, "speedup": 1.87},
+  "7zip": {"t1": 4971, "tall": 11507, "speedup": 2.31},
+  "stream-copy": 84.47,
+  "stream-triad": 78.44,
+  "lat-l1": 1.54,
+  "lat-l2": 5.40,
+  "lat-mem": 145.40,
+  "c2c-rtt": 185.30,
+  "parallel_efficiency_pct": 99.86
+}

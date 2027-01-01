@@ -1,0 +1,14 @@
+{
+  "_note": "us-west-2 On-Demand Linux prices in USD per hour, used only for the cost estimate in each report. Check the AWS pricing page for current values.",
+  "instance": {
+    "m7g.large": 0.0816,
+    "m8g.large": 0.0898,
+    "m7i.large": 0.1008
+  },
+  "public_ipv4_per_hour": 0.005,
+  "gp3_per_gb_month": 0.08,
+  "root_volume_gb": 16,
+  "nat_gateway_per_hour": 0.045,
+  "nat_gateway_per_gb": 0.045,
+  "nat_gb_estimate": 0.5
+}

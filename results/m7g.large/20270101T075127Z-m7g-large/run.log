@@ -1,0 +1,79 @@
+[2027-01-01T07:51:28Z] run 20270101T075127Z-m7g-large start (m7g.large, us-west-2)
+[2027-01-01T07:51:31Z] arch=arm64 ami=ami-0b715a7cc4b87ff17 azs=us-west-2a us-west-2b us-west-2c us-west-2d
+[2027-01-01T07:51:36Z] iam role and instance profile graviton-bench-20270101T075127Z-m7g-large created
+[2027-01-01T07:53:47Z] vpc vpc-0dbf9624f81891440 with nat gateway nat-03d22d3fa2d1e1d2a and 4 private subnets ready
+[2027-01-01T07:53:48Z] security group sg-0008ec85791de4f8c created (no inbound rules)
+[2027-01-01T07:54:07Z] instance i-05f2b5f39baa79e75 running in us-west-2a since 2027-01-01T07:53:50+00:00
+[2027-01-01T07:55:25Z] ssm online
+c2c.c
+gemm.py
+latency.c
+run_bench.sh
+stream.c
+
+[2027-01-01T07:55:48Z] bench uploaded
+[2027-01-01T07:55:49Z] install start
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+[2027-01-01T07:56:28Z] install done
+[2027-01-01T07:56:29Z] env recorded: L1d=65536 L2=1048576 L3=33554432 nproc=2
+[2027-01-01T07:56:29Z] sysbench default t=1
+[2027-01-01T07:57:19Z] sysbench default t=2
+[2027-01-01T07:58:09Z] gemm-fp32 wheel-n1024 t=1
+[2027-01-01T07:58:10Z] gemm-fp32 wheel-n1024 t=2
+[2027-01-01T07:58:11Z] gemm-fp64 wheel-n1024 t=1
+[2027-01-01T07:58:12Z] gemm-fp64 wheel-n1024 t=2
+[2027-01-01T07:58:13Z] gemm-fp32 wheel-n2048 t=1
+[2027-01-01T07:58:17Z] gemm-fp32 wheel-n2048 t=2
+[2027-01-01T07:58:20Z] gemm-fp64 wheel-n2048 t=1
+[2027-01-01T07:58:27Z] gemm-fp64 wheel-n2048 t=2
+[2027-01-01T07:58:31Z] gemm-fp32 wheel-n4096 t=1
+[2027-01-01T07:58:59Z] gemm-fp32 wheel-n4096 t=2
+[2027-01-01T07:59:14Z] gemm-fp64 wheel-n4096 t=1
+[2027-01-01T08:00:09Z] gemm-fp64 wheel-n4096 t=2
+[2027-01-01T08:00:38Z] gemm-fp32 system-n1024 t=1
+[2027-01-01T08:00:39Z] gemm-fp32 system-n1024 t=2
+[2027-01-01T08:00:40Z] gemm-fp64 system-n1024 t=1
+[2027-01-01T08:00:42Z] gemm-fp64 system-n1024 t=2
+[2027-01-01T08:00:43Z] gemm-fp32 system-n2048 t=1
+[2027-01-01T08:00:47Z] gemm-fp32 system-n2048 t=2
+[2027-01-01T08:00:49Z] gemm-fp64 system-n2048 t=1
+[2027-01-01T08:00:57Z] gemm-fp64 system-n2048 t=2
+[2027-01-01T08:01:01Z] gemm-fp32 system-n4096 t=1
+[2027-01-01T08:01:29Z] gemm-fp32 system-n4096 t=2
+[2027-01-01T08:01:45Z] gemm-fp64 system-n4096 t=1
+[2027-01-01T08:02:40Z] gemm-fp64 system-n4096 t=2
+[2027-01-01T08:03:09Z] 7zip 7z-23.01 t=1
+[2027-01-01T08:06:02Z] 7zip 7z-23.01 t=2
+[2027-01-01T08:07:57Z] stream default t=1
+[2027-01-01T08:07:59Z] stream default t=2
+[2027-01-01T08:08:00Z] stream compliant t=1
+[2027-01-01T08:08:02Z] stream compliant t=2
+[2027-01-01T08:08:04Z] lat-l1 4k t=1
+[2027-01-01T08:08:05Z] lat-l2 4k t=1
+[2027-01-01T08:08:11Z] lat-mem 4k t=1
+[2027-01-01T08:08:44Z] lat-mem 2m t=1
+[2027-01-01T08:09:06Z] lat-l1 2m t=1
+[2027-01-01T08:09:07Z] lat-l2 2m t=1
+[2027-01-01T08:09:13Z] c2c cpu0-cpu1 t=2
+[2027-01-01T08:09:16Z] bench done
+OUT_BYTES=25300
+
+[2027-01-01T08:09:23Z] bench finished
+[2027-01-01T08:09:46Z] cleanup start
+[2027-01-01T08:10:19Z] instance i-05f2b5f39baa79e75 terminated
+[2027-01-01T08:10:20Z] security group sg-0008ec85791de4f8c deleted
+[2027-01-01T08:11:08Z] nat gateway nat-03d22d3fa2d1e1d2a deleted
+[2027-01-01T08:11:09Z] elastic ip eipalloc-0d0bb4d1a27bbb641 released
+[2027-01-01T08:11:21Z] vpc vpc-0dbf9624f81891440 and its subnets, route tables, internet gateway deleted
+[2027-01-01T08:11:24Z] instance profile deleted
+[2027-01-01T08:11:26Z] role deleted
+[2027-01-01T08:11:26Z] cleanup done

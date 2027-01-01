@@ -1,0 +1,41 @@
+{
+  "_note": "Main method used for the two main tables. Written before the first full run. Items in 'fit' are chosen once by tools/pick_main.py from the first m7g.large run (closest to the reference screenshot) and then locked. Items in 'fixed' were set in advance and are never fitted. After locking, no parameter changes are made to move numbers closer to the reference.",
+  "locked": true,
+  "fit": {
+    "gemm": "wheel-n4096",
+    "7zip": "7z-23.01"
+  },
+  "fit_candidates": {
+    "gemm": [
+      "wheel-n1024",
+      "wheel-n2048",
+      "wheel-n4096",
+      "system-n1024",
+      "system-n2048",
+      "system-n4096"
+    ],
+    "7zip": "every 7-Zip version found on the instance (variant name <binary>-<version>)"
+  },
+  "fixed": {
+    "sysbench": "default",
+    "stream": "default",
+    "lat-l1": "4k",
+    "lat-l2": "4k",
+    "lat-mem": "4k",
+    "c2c": "cpu0-cpu1"
+  },
+  "locked_from_run": "20270101T075127Z-m7g-large",
+  "fit_distances": {
+    "gemm": {
+      "system-n1024": 0.0427,
+      "system-n2048": 0.0361,
+      "system-n4096": 0.0268,
+      "wheel-n1024": 0.044,
+      "wheel-n2048": 0.0348,
+      "wheel-n4096": 0.0265
+    },
+    "7zip": {
+      "7z-23.01": 0.0877
+    }
+  }
+}

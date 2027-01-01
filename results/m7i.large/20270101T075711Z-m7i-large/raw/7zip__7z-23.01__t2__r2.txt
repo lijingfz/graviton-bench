@@ -1,0 +1,30 @@
+# cmd: 7z b -mmt2 -md25
+# start: 2027-01-01T08:09:42Z
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:2 OPEN_MAX:1024
+
+ mt2 d25
+Compiler: 13.2.0 GCC 13.2.0: SSE2
+Linux : 7.0.0-1021-aws : #22~24.04.1-Ubuntu SMP PREEMPT Wed Dec  2 14:32:18 UTC 2026 : x86_64 : KVMKVMKVM : {[EE] : 0.0.0.0.0.0
+PageSize:4KB THP:madvise hwcap:6 hwcap2:2
+Intel(R) Xeon(R) Platinum 8488C (806F8) 
+
+1T CPU Freq (MHz):  3582  3580  3588  3572  3597  3589  3571
+1T CPU Freq (MHz): 101% 3576   100% 3577  
+
+RAM size:    7776 MB,  # CPU hardware threads:   2
+RAM usage:    444 MB,  # Benchmark threads:      2
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:      11069   168   6424  10769  |      70840   200   3028   6048
+23:      10071   182   5646  10262  |      70059   200   3033   6064
+24:       9727   186   5614  10459  |      68482   200   3008   6012
+25:       9361   189   5663  10689  |      66398   200   2958   5910
+----------------------------------  | ------------------------------
+Avr:     10057   181   5836  10545  |      68945   200   3007   6009
+Tot:             190   4422   8277
+# exit: 0

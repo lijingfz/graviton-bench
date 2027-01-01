@@ -1,0 +1,5 @@
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL  SETS PHY-LINE COHERENCY-SIZE
+L1d       64K     128K    4 Data            1   256                      64
+L1i       64K     128K    4 Instruction     1   256                      64
+L2         2M       4M    8 Unified         2  4096                      64
+L3        36M      36M   12 Unified         3 49152                      64

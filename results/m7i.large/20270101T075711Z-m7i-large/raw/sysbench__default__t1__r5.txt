@@ -1,0 +1,34 @@
+# cmd: sysbench cpu --cpu-max-prime=10000 --time=10 --threads=1 run
+# start: 2027-01-01T08:03:19Z
+sysbench 1.0.20 (using system LuaJIT 2.1.0-beta3)
+
+Running the test with following options:
+Number of threads: 1
+Initializing random number generator from current time
+
+
+Prime numbers limit: 10000
+
+Initializing worker threads...
+
+Threads started!
+
+CPU speed:
+    events per second:  3092.34
+
+General statistics:
+    total time:                          10.0003s
+    total number of events:              30928
+
+Latency (ms):
+         min:                                    0.31
+         avg:                                    0.32
+         max:                                    0.46
+         95th percentile:                        0.35
+         sum:                                 9996.32
+
+Threads fairness:
+    events (avg/stddev):           30928.0000/0.00
+    execution time (avg/stddev):   9.9963/0.00
+
+# exit: 0

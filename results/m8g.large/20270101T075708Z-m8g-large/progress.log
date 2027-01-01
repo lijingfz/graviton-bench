@@ -1,0 +1,43 @@
+[2027-01-01T08:00:48Z] install start
+[2027-01-01T08:01:21Z] install done
+[2027-01-01T08:01:22Z] env recorded: L1d=65536 L2=2097152 L3=37748736 nproc=2
+[2027-01-01T08:01:22Z] sysbench default t=1
+[2027-01-01T08:02:12Z] sysbench default t=2
+[2027-01-01T08:03:02Z] gemm-fp32 wheel-n1024 t=1
+[2027-01-01T08:03:03Z] gemm-fp32 wheel-n1024 t=2
+[2027-01-01T08:03:04Z] gemm-fp64 wheel-n1024 t=1
+[2027-01-01T08:03:05Z] gemm-fp64 wheel-n1024 t=2
+[2027-01-01T08:03:06Z] gemm-fp32 wheel-n2048 t=1
+[2027-01-01T08:03:11Z] gemm-fp32 wheel-n2048 t=2
+[2027-01-01T08:03:14Z] gemm-fp64 wheel-n2048 t=1
+[2027-01-01T08:03:22Z] gemm-fp64 wheel-n2048 t=2
+[2027-01-01T08:03:28Z] gemm-fp32 wheel-n4096 t=1
+[2027-01-01T08:04:01Z] gemm-fp32 wheel-n4096 t=2
+[2027-01-01T08:04:19Z] gemm-fp64 wheel-n4096 t=1
+[2027-01-01T08:05:26Z] gemm-fp64 wheel-n4096 t=2
+[2027-01-01T08:06:04Z] gemm-fp32 system-n1024 t=1
+[2027-01-01T08:06:05Z] gemm-fp32 system-n1024 t=2
+[2027-01-01T08:06:06Z] gemm-fp64 system-n1024 t=1
+[2027-01-01T08:06:07Z] gemm-fp64 system-n1024 t=2
+[2027-01-01T08:06:08Z] gemm-fp32 system-n2048 t=1
+[2027-01-01T08:06:13Z] gemm-fp32 system-n2048 t=2
+[2027-01-01T08:06:16Z] gemm-fp64 system-n2048 t=1
+[2027-01-01T08:06:25Z] gemm-fp64 system-n2048 t=2
+[2027-01-01T08:06:30Z] gemm-fp32 system-n4096 t=1
+[2027-01-01T08:07:03Z] gemm-fp32 system-n4096 t=2
+[2027-01-01T08:07:22Z] gemm-fp64 system-n4096 t=1
+[2027-01-01T08:08:30Z] gemm-fp64 system-n4096 t=2
+[2027-01-01T08:09:08Z] 7zip 7z-23.01 t=1
+[2027-01-01T08:11:41Z] 7zip 7z-23.01 t=2
+[2027-01-01T08:13:22Z] stream default t=1
+[2027-01-01T08:13:23Z] stream default t=2
+[2027-01-01T08:13:24Z] stream compliant t=1
+[2027-01-01T08:13:27Z] stream compliant t=2
+[2027-01-01T08:13:29Z] lat-l1 4k t=1
+[2027-01-01T08:13:30Z] lat-l2 4k t=1
+[2027-01-01T08:13:35Z] lat-mem 4k t=1
+[2027-01-01T08:14:06Z] lat-mem 2m t=1
+[2027-01-01T08:14:29Z] lat-l1 2m t=1
+[2027-01-01T08:14:30Z] lat-l2 2m t=1
+[2027-01-01T08:14:36Z] c2c cpu0-cpu1 t=2
+[2027-01-01T08:14:39Z] bench done

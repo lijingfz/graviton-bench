@@ -1,0 +1,8 @@
+*.png
+*.jpg
+*.jpeg
+uploads/
+.env
+*.tgz
+*.b64
+__pycache__/

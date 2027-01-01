@@ -1,0 +1,4 @@
+# cmd: /opt/gb/c2c 0 1
+# start: 2027-01-01T08:14:37Z
+RESULT cpu_a=0 cpu_b=1 samples=2000000 rtt_ns=177.80 oneway_ns=88.90
+# exit: 0

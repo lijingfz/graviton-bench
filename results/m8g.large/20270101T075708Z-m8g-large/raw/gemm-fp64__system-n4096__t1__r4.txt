@@ -1,0 +1,5 @@
+# cmd: env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /usr/bin/python3 /opt/gb/bench/gemm.py fp64 4096
+# start: 2027-01-01T08:08:03Z
+numpy=1.26.4
+RESULT dtype=fp64 n=4096 seconds=6.605837 gflops=20.806
+# exit: 0

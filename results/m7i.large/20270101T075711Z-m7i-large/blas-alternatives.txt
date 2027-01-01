@@ -1,0 +1,5 @@
+libblas.so.3-x86_64-linux-gnu - auto mode
+  link best version is /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3
+  link currently points to /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3
+  link libblas.so.3-x86_64-linux-gnu is /usr/lib/x86_64-linux-gnu/libblas.so.3
+/usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 - priority 100
