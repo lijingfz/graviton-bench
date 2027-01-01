@@ -26,7 +26,9 @@ mkdir -p "$OUTDIR"
 
 ACCT=$(aws sts get-caller-identity --query Account --output text)
 # Every line this script prints goes through the account-number filter before the log file.
-exec > >(sed -u "s/$ACCT/<ACCOUNT>/g" | tee -a "$OUTDIR/run.log") 2>&1
+# A terminal Ctrl-C sends SIGINT to the whole process group; the filter ignores INT/TERM/HUP
+# so it stays alive, and the cleanup below can still log and run.
+exec > >(trap '' INT TERM HUP; sed -u "s/$ACCT/<ACCOUNT>/g" | tee -a "$OUTDIR/run.log") 2>&1
 
 log() { echo "[$(date -u +%FT%TZ)] $*"; }
 TAGS_JSON="[{Key=Project,Value=graviton-bench},{Key=RunId,Value=$RUNID}]"
@@ -39,6 +41,8 @@ cleanup() {
     [[ -n $CLEANED ]] && return 0
     CLEANED=1
     set +e
+    # A second Ctrl-C or a broken log pipe must not stop the cleanup halfway.
+    trap '' INT TERM HUP PIPE
     log "cleanup start"
     if [[ -n $IID ]]; then
         aws ec2 terminate-instances --instance-ids "$IID" >/dev/null

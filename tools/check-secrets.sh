@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Scan tracked and staged files for things that must not be committed:
-# 12-digit AWS account numbers, access keys, secret keys, images.
+# standalone 12-digit numbers (AWS account ids), the current account id, access keys,
+# secret keys, images.
 # Exit 1 on any hit.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -15,7 +16,8 @@ while IFS= read -r f; do
         continue
         ;;
     esac
-    if grep -nE '(^|[^0-9])[0-9]{12}([^0-9]|$)' "$f" | head -3 | sed "s|^|$f: 12-digit number: |" | grep .; then
+    # A standalone 12-digit number; digits glued to letters (0x... addresses, ids) do not count.
+    if grep -nP '(?<![0-9A-Za-z])[0-9]{12}(?![0-9A-Za-z])' "$f" | head -3 | sed "s|^|$f: 12-digit number: |" | grep .; then
         hits=1
     fi
     if [[ -n $acct ]] && grep -q "$acct" "$f"; then

@@ -25,6 +25,9 @@
 
 L1/L2 延迟的测试大小按各机型缓存自动识别（L1d÷2、L2÷2），见各自报告。x86 机型的“全部 vCPU”是超线程。
 
+m7g.large 开了 2 次机器。开机之间相差超过 10% 的项：STREAM Copy 全部 vCPU 带宽 21%、STREAM Triad 全部 vCPU 带宽 23%、核间通信往返延迟（CPU0↔CPU1） 19%。同一台机器 5 遍之间的波动见各报告第 5 节。
+
+
 各次运行的报告：
 
 - [m7g.large / 20270101T075127Z-m7g-large](m7g.large/20270101T075127Z-m7g-large/report.md)
