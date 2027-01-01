@@ -1,0 +1,29 @@
+# cmd: 7z b -mmt1 -md25
+# start: 2027-01-01T08:28:30Z
+
+7-Zip 23.01 (arm64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit arm_v:8 locale=C.UTF-8 Threads:2 OPEN_MAX:524288
+
+ mt1 d25
+Compiler: 13.2.0 GCC 13.2.0
+Linux : 7.0.0-1021-aws : #22~24.04.1-Ubuntu SMP PREEMPT Wed Dec  2 14:44:05 UTC 2026 : aarch64
+PageSize:4KB THP:madvise hwcap:CFFFFFFF:CRC32:SHA1:SHA2:AES:ASIMD hwcap2:1F201
+LE 
+
+1T CPU Freq (MHz):  2573  2579  2582  2583  2582  2581  2581
+
+RAM size:    7756 MB,  # CPU hardware threads:   2
+RAM usage:    437 MB,  # Benchmark threads:      1
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:       4746   100   4634   4618  |      53906   100   4608   4603
+23:       4152   100   4227   4231  |      52911   100   4586   4580
+24:       3974   100   4272   4273  |      51510   100   4525   4522
+25:       3757   100   4294   4291  |      49657   100   4428   4420
+----------------------------------  | ------------------------------
+Avr:      4157   100   4357   4353  |      51996   100   4537   4531
+Tot:             100   4447   4442
+# exit: 0
