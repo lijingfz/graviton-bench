@@ -229,6 +229,26 @@ def ref_pairs(cells, env):
     return out
 
 
+def same_type_runs(run):
+    """Every run of the same instance type found under results/ (this one included), oldest first."""
+    parent = run["dir"].parent
+    dirs = sorted(d for d in parent.iterdir() if (d / "env.txt").is_file() and (d / "raw").is_dir())
+    return [run if d == run["dir"] else load_run(d) for d in dirs]
+
+
+def launches_text(run, metric, var, t, unit):
+    """Medians of the same cell across every launch of this instance type, or a note that there is only one."""
+    runs = same_type_runs(run)
+    if len(runs) < 2:
+        return "本仓库里这个机型只有这一次开机，看不出开机之间的差异。"
+    meds = [(r["dir"].name.split("-")[0], med(r, metric, var, t)) for r in runs]
+    vals = [v for _, v in meds if v]
+    parts = "，".join(f"{name} {v:.2f}" for name, v in meds if v)
+    return (
+        f"同机型各次开机的中位数（{unit}）：{parts}；开机之间相差 {(max(vals) - min(vals)) / min(vals) * 100:.1f}%。"
+    )
+
+
 def reason(run, metric, ours, ref):
     """Reason text for a >10% gap. Evidence comes from control runs in the same run; anything else is marked 推测."""
     env = run["env"]
@@ -254,13 +274,13 @@ def reason(run, metric, ours, ref):
     if metric == "speedup":
         return "推测：加速比随单核和全部 vCPU 两个值一起变；7-Zip 的超线性加速比和版本有关"
     if metric.startswith("stream"):
+        vs = run["values"].get((metric, "default", nproc), [])
         comp = med(run, metric, "compliant", nproc)
-        return (
-            f"证据：合规数组大小（每个数组 ≥ 4 倍 L3）下为 {comp:.2f} GB/s（附录 B）；"
-            "其余推测：.large 与别人共享宿主机内存带宽，区域和宿主机不同"
-            if comp
-            else "推测：宿主机内存带宽共享，区域和宿主机不同"
-        )
+        text = f"证据：同一台机器 5 遍在 {min(vs):.2f}–{max(vs):.2f} GB/s 之间（波动 {spread(vs):.1f}%）。"
+        text += launches_text(run, metric, "default", nproc, "GB/s")
+        if comp:
+            text += f"合规数组（每个数组 ≥ 4 倍 L3）为 {comp:.2f} GB/s，说明数组不在缓存里。"
+        return text + "推测：.large 和别人共享宿主机的内存带宽，每次开机分到的不同"
     if metric == "lat-mem":
         huge = med(run, "lat-mem", "2m", 1)
         return (
@@ -269,11 +289,14 @@ def reason(run, metric, ours, ref):
             else "推测：页大小和访问模式不同"
         )
     if metric == "c2c-rtt":
-        one = med(run, "c2c-oneway", "cpu0-cpu1", 2)
-        return (
-            f"证据：本次单程（往返÷2）为 {one:.2f} ns；口径不同会差 2 倍。"
-            "推测：两个 vCPU 落在片上网格哪两个核每次开机不同"
+        vs = run["values"].get(("c2c-rtt", "cpu0-cpu1", 2), [])
+        near = sum(1 for v in vs if abs(v - ref) / ref <= 0.05)
+        text = (
+            f"证据：同一台机器 5 遍在 {min(vs):.2f}–{max(vs):.2f} ns 之间（波动 {spread(vs):.1f}%），"
+            f"其中 {near} 遍离截图不到 5%。"
         )
+        text += launches_text(run, "c2c-rtt", "cpu0-cpu1", 2, "ns")
+        return text + "推测：两个 vCPU 线程落在片上网格的哪两个核、线程怎么调度，每遍和每次开机都不同"
     return "推测：区域和宿主机批次不同"
 
 
@@ -524,6 +547,17 @@ def render_summary(results):
         L.append(f"| {label} | {ref_s} | " + " | ".join(f(v) for v in vals) + " |")
     L.append("")
     L.append("L1/L2 延迟的测试大小按各机型缓存自动识别（L1d÷2、L2÷2），见各自报告。x86 机型的“全部 vCPU”是超线程。")
+    L.append("")
+    multi = [(t, idx) for t in loaded if len(loaded[t]) > 1 for idx in [[i for i, (tt, _) in enumerate(cols) if tt == t]]]
+    for t, idx in multi:
+        diffs = []
+        for label, _, vals, _ in rows:
+            vs = [vals[i] for i in idx if vals[i]]
+            if len(vs) > 1 and (max(vs) - min(vs)) / min(vs) > 0.10:
+                diffs.append(f"{label} {(max(vs) - min(vs)) / min(vs) * 100:.0f}%")
+        note = "、".join(diffs) if diffs else "没有超过 10% 的项"
+        L.append(f"{t} 开了 {len(idx)} 次机器。开机之间相差超过 10% 的项：{note}。同一台机器 5 遍之间的波动见各报告第 5 节。")
+    L.append("")
     L.append("")
     L.append("各次运行的报告：")
     L.append("")

@@ -24,7 +24,7 @@
 | 清理 | 终止实例并等到 terminated，删安全组、NAT 网关、弹性 IP、子网、路由表、互联网网关、VPC，删实例配置文件和角色 |
 | 报告 | `tools/report.py` 从 `raw/` 解析并生成报告；不手改数字 |
 
-兜底：`run.sh` 用 `trap` 在任何退出（报错、Ctrl-C）时清理；实例开机就执行 `shutdown -h +90`，关机行为是 terminate，本机脚本挂了机器也会在 90 分钟内自己删掉；根卷 `DeleteOnTermination=true`。所有资源都打 `Project=graviton-bench` 和 `RunId=<运行编号>` 标签。
+兜底：`run.sh` 用 `trap` 在任何退出（报错、Ctrl-C、`kill`）时清理。终端里的 Ctrl-C 会发给整个进程组，日志管道（`sed | tee`）忽略 INT/TERM/HUP，清理期间也忽略这些信号和 SIGPIPE，所以清理能跑完。被打断时本地只留 `run.log` 和 `timing.json`，没有报告，退出码 130。实例开机就执行 `shutdown -h +90`，关机行为是 terminate，本机脚本挂了机器也会在 90 分钟内自己删掉；根卷 `DeleteOnTermination=true`。所有资源都打 `Project=graviton-bench` 和 `RunId=<运行编号>` 标签。
 
 ## 测试项目
 
@@ -32,7 +32,7 @@
 |---|---|---|
 | sysbench CPU | `sysbench cpu --cpu-max-prime=10000 --time=10 --threads=1` 和 `--threads=<vCPU 数>` | events per second |
 | FP32 / FP64 矩阵乘法 | `bench/gemm.py`：numpy `matmul`，预热一次后计时一次，GFLOPS = 2·N³÷秒；单核 `OPENBLAS_NUM_THREADS=1` | 见下面“主测法” |
-| 7-Zip | `7zz b -mmt1 -md25` 和 `-mmt<vCPU 数> -md25`（Ubuntu 包 `7zip`；装得上 `p7zip-full` 时也测） | “Tot:” 行的综合评分 |
+| 7-Zip | `7z b -mmt1 -md25` 和 `7z b -mmt<vCPU 数> -md25`。Ubuntu 24.04 的 `7zip` 包（23.01）提供 `7z`；`p7zip-full` 只是指向同一个 23.01 的过渡包。脚本会先找 `7zz`，按版本去重，每个不同版本测一次 | “Tot:” 行的综合评分 |
 | STREAM Copy / Triad | 官方 `stream.c` 5.10，`gcc -O3 -fopenmp -DNTIMES=10`，`OMP_PROC_BIND=spread` | 默认数组（1000 万个 double），全部 vCPU |
 | L1 / L2 / 内存延迟 | `bench/latency.c`：单环随机指针追逐，每 64 字节一个节点，绑 CPU0，主测法强制 4K 页 | 测试大小自动识别：L1d÷2、L2÷2、1 GiB |
 | 核间往返 | `bench/c2c.c`：CPU0 和 CPU1 在同一缓存行上乒乓 | 往返（同时记录单程 = 往返÷2） |
@@ -54,7 +54,7 @@
 
 ## 费用
 
-us-west-2 按需价约 $0.08–0.10/小时，NAT 网关 $0.045/小时（`config/prices.json`），一次运行约 30 分钟，每次估算费用写在报告附录 D。
+us-west-2 按需价约 $0.08–0.10/小时，NAT 网关 $0.045/小时（`config/prices.json`），一次运行约 20 分钟（实测 16–21 分钟：建 VPC 和 NAT 约 2 分钟，装工具加测试约 14 分钟，清理约 2 分钟），每次估算费用写在报告附录 D。
 
 ## 查残留
 
@@ -65,7 +65,9 @@ aws ec2 describe-security-groups --region us-west-2 --filters Name=tag:Project,V
 aws ec2 describe-volumes --region us-west-2 --filters Name=tag:Project,Values=graviton-bench --query 'Volumes[].VolumeId' --output text
 aws ec2 describe-network-interfaces --region us-west-2 --filters Name=tag:Project,Values=graviton-bench --query 'NetworkInterfaces[].NetworkInterfaceId' --output text
 aws ec2 describe-vpcs --region us-west-2 --filters Name=tag:Project,Values=graviton-bench --query 'Vpcs[].VpcId' --output text
-aws ec2 describe-nat-gateways --region us-west-2 --filter Name=tag:Project,Values=graviton-bench Name=state,Values=pending,available,deleting --query 'NatGateways[].NatGatewayId' --output text
+aws ec2 describe-subnets --region us-west-2 --filters Name=tag:Project,Values=graviton-bench --query 'Subnets[].SubnetId' --output text
+aws ec2 describe-route-tables --region us-west-2 --filters Name=tag:Project,Values=graviton-bench --query 'RouteTables[].RouteTableId' --output text
+aws ec2 describe-nat-gateways --region us-west-2 --filter Name=tag:Project,Values=graviton-bench Name=state,Values=pending,available,deleting,failed --query 'NatGateways[].NatGatewayId' --output text
 aws ec2 describe-addresses --region us-west-2 --filters Name=tag:Project,Values=graviton-bench --query 'Addresses[].AllocationId' --output text
 aws ec2 describe-internet-gateways --region us-west-2 --filters Name=tag:Project,Values=graviton-bench --query 'InternetGateways[].InternetGatewayId' --output text
 aws iam list-roles --query "Roles[?starts_with(RoleName,'graviton-bench')].RoleName" --output text
@@ -75,7 +77,7 @@ aws iam list-instance-profiles --query "InstanceProfiles[?starts_with(InstancePr
 ## 提交前
 
 ```bash
-tools/check-secrets.sh   # 查 12 位数字、访问密钥、图片文件；有命中就不提交
+tools/check-secrets.sh   # 查独立的 12 位数字（0x 地址不算）、当前账号号码、访问密钥、图片文件；有命中就不提交
 ```
 
 仓库里不放参考截图的图片，只在 `reference/screenshot-m7g.json` 放数字。
